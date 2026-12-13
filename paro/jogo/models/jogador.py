@@ -1,8 +1,14 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 
-class Jogador(models.Models):
-    auth_id = models.IntegerField(primary_key=True) # vai guardar o id vindo do auth, e aqui vai ser primary key
-    nome = models.CharField(max_lenght=20)
-    pontuacao_total = models.IntegerField()
-    identifica_organizador = models.BooleanField()
-    
+class Jogador(models.Model):
+    nome = models.CharField(max_length=20)
+    pontuacao_total = models.IntegerField(null=True)
+    organizador = models.OneToOneField('auth_app.Organizador', on_delete=models.CASCADE, null=True, blank=True, related_name='jogadores')
+
+    def clean(self):
+        erros = {}
+        if not self.nome:
+            erros['nome'] = ["Nome obrigatório"]
+        if erros:
+            raise ValidationError(erros)

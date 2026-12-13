@@ -3,3 +3,4 @@ djangorestframework
 django-filter
 drf-yasg
 djangorestframework-simplejwt
+Pillow
