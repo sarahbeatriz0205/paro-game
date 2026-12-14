@@ -24,6 +24,10 @@ class SalaViewSet(viewsets.ModelViewSet):
     def update(self, request, *args, **kwargs):
         raise MethodNotAllowed('POST')
 
+    @swagger_auto_schema(auto_schema=None)
+    def partial_update(self, request, *args, **kwargs):
+        raise MethodNotAllowed('POST')
+
     def get_permissions(self):
         if self.action == 'criar_sala':
             return [IsAuthenticated()]
@@ -36,24 +40,18 @@ class SalaViewSet(viewsets.ModelViewSet):
     @swagger_auto_schema(request_body=EntrarNaSalaSerializer, method='post', responses={200: SalaSerializer})
     @action(detail=False, methods=['post'], serializer_class=EntrarNaSalaSerializer)
     def entrar_na_sala(self, request):
-        try:
             serializer = EntrarNaSalaSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)
 
             sala = SalaServices.entrar_na_sala(**serializer.validated_data)
             return Response(SalaSerializer(sala).data, 200) # redirect vai ser tratado no frontend
-        except:
-            return Response({'detail': 'Ops! Ocorreu um erro!'}, status=400)
 
    
     @swagger_auto_schema(request_body=CriarSalaSerializer, method='post', responses={201: SalaSerializer})
     @action(detail=False, methods=['post'], serializer_class=CriarSalaSerializer)
     def criar_sala(self, request):
-        try:
-            serializer = CriarSalaSerializer(data=request.data)
-            serializer.is_valid(raise_exception=True)
+        serializer = CriarSalaSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-            sala = SalaServices.criar_sala(**serializer.validated_data)
-            return Response(SalaSerializer(sala).data, 201)
-        except Exception as e:
-            return Response({'detail': str(e)}, 400)
+        sala = SalaServices.criar_sala(**serializer.validated_data)
+        return Response(SalaSerializer(sala).data, 201)

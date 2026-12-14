@@ -13,7 +13,7 @@ class SalaServices:
 
     @staticmethod
     def entrar_na_sala(jogador_id: int, codigo: int):
-        sala = Sala.objects.filter(codigo=codigo)
+        sala = Sala.objects.filter(codigo=codigo).first()
         jogador = JogadorServices.buscar_jogador(jogador_id)
         if not sala:
             raise ObjectDoesNotExist("Sala inexistente")
@@ -43,7 +43,7 @@ class SalaServices:
 
     @staticmethod
     def buscar_sala_por_id(sala_id: int):
-        sala = Sala.objects.filter(id=sala_id)
+        sala = Sala.objects.filter(id=sala_id).first()
         if not sala:
             raise ObjectDoesNotExist("Sala inexistente")
         return sala

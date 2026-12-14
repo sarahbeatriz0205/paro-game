@@ -23,6 +23,10 @@ class JogadorViewSet(viewsets.ModelViewSet):
     @swagger_auto_schema(auto_schema=None)
     def update(self, request, *args, **kwargs):
         raise MethodNotAllowed('POST')
+    
+    @swagger_auto_schema(auto_schema=None)
+    def partial_update(self, request, *args, **kwargs):
+        raise MethodNotAllowed('POST')
 
     def get_permissions(self):
         if self.action in ['criar_jogador', 'criar_jogador_organizador']:
@@ -32,14 +36,11 @@ class JogadorViewSet(viewsets.ModelViewSet):
     @swagger_auto_schema(request_body=JogadoresSerializer, method='POST', responses={201: JogadorRespostaSerializer})
     @action(detail=False, methods=['post'])
     def criar_jogador(self, request):
-        try:
             serializer = JogadoresSerializer(data=request.data)
             serializer.is_valid(raise_exception=True)
                         
-            JogadorServices.criar_jogador_organizador(**serializer.validated_data)
+            JogadorServices.criar_jogador(**serializer.validated_data)
             return Response("Jogador criado com sucesso!", 201)
-        except:
-            raise Exception("Ops! Ocorreu um erro!")
         
     @swagger_auto_schema(request_body=JogadorOrganizadorSerializer, method='POST', responses={201: JogadorRespostaSerializer})
     @action(detail=False, methods=['post'])

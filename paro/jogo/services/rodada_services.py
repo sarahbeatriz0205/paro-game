@@ -1,6 +1,7 @@
 from random import choice
 from ..models.rodada import Rodada
 from django.core.exceptions import ObjectDoesNotExist
+from django.db import transaction
 
 class RodadaServices:
     @staticmethod
@@ -20,3 +21,30 @@ class RodadaServices:
         rodada = Rodada(sala, tempo, letra, num_rodada, categoria)
         return rodada
 
+    @staticmethod
+    def buscar_rodada_por_id(rodada_id: int):
+        rodada = Rodada.objects.filter(id=rodada_id).first()
+        if not rodada:
+            raise ObjectDoesNotExist("Rodada inexistente")
+        return rodada
+
+    @staticmethod
+    def enviar_resposta(rodada_id: int, jogador_id: int, respostas: list):
+        with transaction.atomic():
+            rodada = RodadaServices.buscar_rodada_por_id(rodada_id)
+            if not rodada:
+                raise ObjectDoesNotExist("Rodada inexistente")
+            sala = rodada.sala
+            if not sala.jogadores.filter(id=jogador_id).exists():
+                raise ValueError("Jogador não pertence a essa sala")
+            letra = rodada.letra.lower()
+            pontos = 0
+            for resposta in respostas:
+                resposta = (resposta or "").strip().lower() # valida se veio vazia
+                if not resposta:
+                    continue # se vazia, itera pra a próxima
+                if resposta[0] == letra:
+                    pontos += 10
+            rodada.placar.pontuacoes[str(jogador_id)] = pontos
+            rodada.placar.save(update_fields=['pontuacoes'])
+        return pontos

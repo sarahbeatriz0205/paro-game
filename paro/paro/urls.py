@@ -3,6 +3,8 @@ from django.urls import path, include
 from rest_framework import routers 
 from jogo.views.sala_views import SalaViewSet
 from jogo.views.jogador_views import JogadorViewSet
+from jogo.views.categorias_views import CategoriasViewSet
+from jogo.views.rodada_views import RodadaViewSet
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView 
 from drf_yasg.views import get_schema_view 
 from drf_yasg import openapi 
@@ -13,10 +15,12 @@ from django.conf.urls.static import static
 router = routers.DefaultRouter() 
 router.register(r'salas', SalaViewSet) 
 router.register(r'jogadores', JogadorViewSet)
+router.register(r'categorias', CategoriasViewSet)
+router.register(r'rodadas', RodadaViewSet)
 
 schema_view = get_schema_view( 
     openapi.Info( 
-        title="API Parô ORAP", 
+        title="API Parô", 
         default_version='v1', 
         description="Documentação da API do jogo Parô",  
         license=openapi.License(name="MIT"), 

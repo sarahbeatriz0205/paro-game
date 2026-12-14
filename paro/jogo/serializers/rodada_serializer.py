@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from models.rodada import Rodada
+from ..models.rodada import Rodada
 
 class RodadaSerializer(serializers.ModelSerializer):
     class Meta:

@@ -27,7 +27,7 @@ class JogadorServices:
 
     @staticmethod
     def buscar_jogador(id: int):
-        jogador = Jogador.objects.filter(id=id)
+        jogador = Jogador.objects.filter(id=id).first()
         if not jogador:
             raise ObjectDoesNotExist(f"Jogador com id {id} não existe")
         return jogador

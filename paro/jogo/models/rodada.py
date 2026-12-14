@@ -1,6 +1,7 @@
 from django.db import models
 from .sala import Sala
 from .categoria import Categoria
+from .placar import Placar
 from django.core.validators import MaxValueValidator, MinValueValidator
 
 class Rodada(models.Model):
@@ -10,3 +11,4 @@ class Rodada(models.Model):
     num_rodada = models.IntegerField()
     finalizada = models.BooleanField(default=False)
     categoria = models.OneToOneField(Categoria, on_delete=models.PROTECT, related_name='rodadas_cat')
+    placar = models.OneToOneField(Placar, on_delete=models.CASCADE, related_name='rodadas_placar')
