@@ -1,0 +1,61 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/sala/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 8000 }],
+      "UpstreamPathTemplate": "/sala/{everything}",
+      "UpstreamHttpMethod": ["Get", "Post"],
+      "SwaggerKey": "paro"
+    },
+    {
+      "DownstreamPathTemplate": "/api/rodada/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 8000 }],
+      "UpstreamPathTemplate": "/rodada/{everything}",
+      "UpstreamHttpMethod": ["Get", "Post"],
+      "SwaggerKey": "paro"
+    },
+    {
+      "DownstreamPathTemplate": "/api/jogador/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 8000 }],
+      "UpstreamPathTemplate": "/jogador/{everything}",
+      "UpstreamHttpMethod": ["Get", "Post", "Put", "Delete"],
+      "SwaggerKey": "paro"
+    },
+    {
+      "DownstreamPathTemplate": "/api/auth/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 8000 }],
+      "UpstreamPathTemplate": "/auth/{everything}",
+      "UpstreamHttpMethod": ["Post"],
+      "SwaggerKey": "auth"
+    }
+  ],
+  "SwaggerEndPoints": [
+    {
+      "Key": "paro",
+      "Config": [
+        {
+          "Name": "API do Parô",
+          "Version": "v1",
+          "Url": "http://localhost:8000/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "auth",
+      "Config": [
+        {
+          "Name": "Auth API",
+          "Version": "v1",
+          "Url": "http://localhost:8000/swagger/v1/swagger.json"
+        }
+      ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "https://0.0.0.0:8080"
+  }
+}   
