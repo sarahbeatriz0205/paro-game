@@ -2,3 +2,4 @@
 *__pycache__
 *obj
 *bin
+*.sqlite3
